@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Dish Form</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div>
+    <section class="jumbotron text-center">
+        <div class="container">
+            <h1 class="jumbotron-heading">FINKI Restaurant</h1>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <form method="post"
+                      th:action="@{${dish == null ? '/dishes/add' : '/dishes/edit/' + dish.id}}">
+
+                    <div class="form-group">
+                        <label for="dishId">Dish ID</label>
+                        <input type="text"
+                               class="form-control"
+                               id="dishId"
+                               name="dishId"
+                               th:value="${dish != null ? dish.dishId : ''}"
+                               required
+                               placeholder="Enter dish ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Dish Name</label>
+                        <input type="text"
+                               class="form-control"
+                               id="name"
+                               name="name"
+                               th:value="${dish != null ? dish.name : ''}"
+                               required
+                               placeholder="Enter dish name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cuisine">Cuisine</label>
+                        <input type="text"
+                               class="form-control"
+                               id="cuisine"
+                               name="cuisine"
+                               th:value="${dish != null ? dish.cuisine : ''}"
+                               required
+                               placeholder="Enter cuisine type">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preparationTime">Preparation Time (minutes)</label>
+                        <input type="number"
+                               class="form-control"
+                               id="preparationTime"
+                               name="preparationTime"
+                               th:value="${dish != null ? dish.preparationTime : ''}"
+                               required
+                               placeholder="Enter preparation time">
+                    </div>
+
+                    <button id="submit" type="submit" class="btn btn-primary">Submit</button>
+                    <a type="button" class="btn btn-secondary" href="/dishes">Back</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
